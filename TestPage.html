@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>Create project | Swopmo</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: #192338;
+      background: #f5f7fb;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      --muted: #68758b;
+      --border: #dce3ed;
+      --blue: #315ee8;
+      --blue-dark: #244cc4;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    .topbar {
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 clamp(20px, 5vw, 72px);
+      background: #fff;
+      border-bottom: 1px solid #e8edf4;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #1d2b49;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      border-radius: 9px;
+      background: var(--blue);
+      color: #fff;
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .topbar-label {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    main {
+      width: min(100% - 40px, 760px);
+      margin: 48px auto 64px;
+    }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 24px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .breadcrumb a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .breadcrumb a:hover {
+      color: var(--blue);
+    }
+
+    .breadcrumb-current {
+      color: #29364d;
+      font-weight: 600;
+    }
+
+    .page-heading {
+      margin-bottom: 27px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      color: #17233b;
+      font-size: clamp(26px, 4vw, 32px);
+      letter-spacing: -0.8px;
+    }
+
+    .page-heading p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .form-card {
+      overflow: hidden;
+      border: 1px solid #e3e8f0;
+      border-radius: 12px;
+      background: #fff;
+      box-shadow: 0 8px 30px #1c31500a;
+    }
+
+    .card-heading {
+      padding: 22px 28px;
+      border-bottom: 1px solid #edf0f5;
+    }
+
+    .card-heading h2 {
+      margin: 0 0 5px;
+      font-size: 16px;
+      font-weight: 650;
+    }
+
+    .card-heading p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    form {
+      padding: 26px 28px 24px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px 20px;
+    }
+
+    .form-field {
+      min-width: 0;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      color: #29364d;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .required {
+      color: #d14343;
+    }
+
+    input,
+    select {
+      width: 100%;
+      height: 43px;
+      padding: 0 12px;
+      border: 1px solid #cfd8e5;
+      border-radius: 6px;
+      outline: none;
+      background: #fff;
+      color: #192338;
+      font: inherit;
+      font-size: 14px;
+      transition: border-color 150ms ease, box-shadow 150ms ease;
+    }
+
+    input::placeholder {
+      color: #9aa5b5;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px #315ee81a;
+    }
+
+    select:invalid {
+      color: #9aa5b5;
+    }
+
+    .form-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid #edf0f5;
+    }
+
+    button {
+      min-height: 40px;
+      padding: 0 17px;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 150ms ease, border-color 150ms ease;
+    }
+
+    .button-secondary {
+      border-color: #d6deea;
+      background: #fff;
+      color: #344158;
+    }
+
+    .button-secondary:hover {
+      background: #f6f8fb;
+    }
+
+    .button-primary {
+      background: var(--blue);
+      color: #fff;
+    }
+
+    .button-primary:hover {
+      background: var(--blue-dark);
+    }
+
+    .form-message {
+      display: none;
+      margin: 18px 0 0;
+      padding: 11px 13px;
+      border: 1px solid #b9e5ce;
+      border-radius: 6px;
+      background: #f0fbf5;
+      color: #17683b;
+      font-size: 14px;
+    }
+
+    .form-message.is-visible {
+      display: block;
+    }
+
+    @media (max-width: 560px) {
+      .topbar {
+        height: 60px;
+      }
+
+      main {
+        width: min(100% - 28px, 760px);
+        margin-top: 30px;
+      }
+
+      .card-heading,
+      form {
+        padding-right: 19px;
+        padding-left: 19px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Swopmo home">
+      <span class="brand-mark" aria-hidden="true">S</span>
+      <span>Swopmo</span>
+    </a>
+    <span class="topbar-label">Project management</span>
+  </header>
+
+  <main>
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="#">Projects</a>
+      <span aria-hidden="true">/</span>
+      <span class="breadcrumb-current" aria-current="page">Create</span>
+    </nav>
+
+    <section class="page-heading">
+      <h1>Create project</h1>
+      <p>Add the project details below to get started.</p>
+    </section>
+
+    <section class="form-card" aria-labelledby="details-heading">
+      <div class="card-heading">
+        <h2 id="details-heading">Project details</h2>
+        <p>Fields marked with <span class="required">*</span> are required.</p>
+      </div>
+
+      <form id="project-form">
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="ticket-id">Ticket ID <span class="required">*</span></label>
+            <input id="ticket-id" name="ticketId" type="text" placeholder="e.g. PROJ-1234" autocomplete="off" required>
+          </div>
+
+          <div class="form-field">
+            <label for="project-name">Project name <span class="required">*</span></label>
+            <input id="project-name" name="projectName" type="text" placeholder="Enter project name" required>
+          </div>
+
+          <div class="form-field">
+            <label for="country">Country <span class="required">*</span></label>
+            <input id="country" name="country" type="text" placeholder="Enter country" autocomplete="country-name" required>
+          </div>
+
+          <div class="form-field">
+            <label for="project-scope">Project scope <span class="required">*</span></label>
+            <select id="project-scope" name="projectScope" required>
+              <option value="" disabled selected>Select a project scope</option>
+              <option value="Azure">Azure</option>
+              <option value="Git300">Git300</option>
+              <option value="PAAS">PAAS</option>
+              <option value="SaaS">SaaS</option>
+            </select>
+          </div>
+        </div>
+
+        <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+
+        <div class="form-actions">
+          <button class="button-secondary" type="reset">Clear</button>
+          <button class="button-primary" type="submit">Create project</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    const projectForm = document.querySelector("#project-form");
+    const formMessage = document.querySelector("#form-message");
+
+    projectForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      if (!projectForm.reportValidity()) {
+        return;
+      }
+
+      formMessage.textContent = "Project details are ready. Connect this form to a backend to save the project.";
+      formMessage.classList.add("is-visible");
+    });
+
+    projectForm.addEventListener("reset", () => {
+      formMessage.classList.remove("is-visible");
+      formMessage.textContent = "";
+    });
+  </script>
+</body>
+</html>

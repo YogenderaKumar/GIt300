@@ -6,13 +6,6 @@ terraform {
     }
   }
 
-  backend "azurerm" {
-    resource_group_name  = "terraform-state-rg"
-    storage_account_name = "terformyogi893098"
-    container_name       = "tfstate"
-    key                  = "github300.tfstate"
-    use_azuread_auth     = true
-  }
 }
 
 provider "azurerm" {

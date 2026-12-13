@@ -18,26 +18,17 @@ resource "azurerm_resource_group" "main" {
 }
 
 removed {
-  from = azurerm_resource_group.test_tube
+  from = azurerm_linux_web_app.main
 
   lifecycle {
     destroy = true
   }
 }
 
-resource "azurerm_service_plan" "webapp" {
-  name                = "yogiwebapp-plan"
-  location            = "West US 3"
-  resource_group_name = azurerm_resource_group.main.name
-  os_type             = "Linux"
-  sku_name            = "B1"
-}
+removed {
+  from = azurerm_service_plan.webapp
 
-resource "azurerm_linux_web_app" "main" {
-  name                = "yogiwebapp"
-  location            = "West US 3"
-  resource_group_name = azurerm_resource_group.main.name
-  service_plan_id     = azurerm_service_plan.webapp.id
-
-  site_config {}
+  lifecycle {
+    destroy = true
+  }
 }

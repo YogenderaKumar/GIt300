@@ -16,6 +16,12 @@ resource "azurerm_resource_group" "main" {
   name     = "Yogi_Terform"
   location = "West US 3"
 }
+
+resource "azurerm_resource_group" "test_tube" {
+  name     = "test_tube"
+  location = "West US 3"
+}
+
 resource "azurerm_service_plan" "webapp" {
   name                = "yogiwebapp-plan"
   location            = "West US 3"

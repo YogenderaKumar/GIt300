@@ -17,9 +17,12 @@ resource "azurerm_resource_group" "main" {
   location = "West US 3"
 }
 
-resource "azurerm_resource_group" "test_tube" {
-  name     = "test_tube"
-  location = "West US 3"
+removed {
+  from = azurerm_resource_group.test_tube
+
+  lifecycle {
+    destroy = true
+  }
 }
 
 resource "azurerm_service_plan" "webapp" {
